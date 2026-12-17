@@ -1,0 +1,48 @@
+{
+  "ip_dir": "ip",
+  "sources": [
+    {
+      "name": "cm",
+      "type": "cidr_list",
+      "url": "https://raw.githubusercontent.com/cmliu/cmliu/main/CF-CIDR.txt",
+      "per_cidr": 8
+    },
+    {
+      "name": "top10",
+      "url": "https://ip.164746.xyz/ipTop10.html",
+      "type": "csv_ip"
+    }
+  ],
+  "port": 443,
+  "ports": [
+    443,
+    80
+  ],
+  "max_latency_ms": 300,
+  "min_speed_mbps": 10.0,
+  "top_n": 5,
+  "max_speed_tests": 150,
+  "speed_batch_size": 30,
+  "speed_max_rounds": 5,
+  "retest_rounds": 2,
+  "speed_test_bytes": 50000000,
+  "speed_test_timeout": 20,
+  "latency_rounds": 3,
+  "latency_timeout": 1.5,
+  "latency_concurrency": 64,
+  "speed_concurrency": 8,
+  "worker_url": "https://your-worker.example.com",
+  "update_key": "YOUR_UPDATE_KEY_HERE",
+  "output_file": "best_ips.txt",
+  "log_file": "logs/run.log",
+  "result_file": "logs/latest.txt",
+  "latency_window": 20,
+  "priority_sources": [
+    "top10"
+  ],
+  "history_pool_file": "logs/history_pool.txt",
+  "history_pool_max": 120,
+  "history_min_mbps": 12.0,
+  "speed_test_url": "https://your-worker.example.com/test?bytes=50000000",
+  "speed_test_host": "your-worker.example.com"
+}
