@@ -2,6 +2,28 @@
 
 在 NAS 上定时 **从 Cloudflare 官方网段采样 + 拉取优选源**，测速排序后推送回 CF Worker，供订阅脚本读取。
 
+## 项目地址与同步信息
+
+| 项目 | 地址 |
+|---|---|
+| GitHub 仓库 | https://github.com/Maple-Ling/cf-ip-collector （Public，分支 `main`） |
+| NAS 源目录 | `/vol1/1000/docker/cf-ip-collector`（飞牛 NAS `192.168.1.200`） |
+| 本地项目目录 | `D:/02_Projects/code/cf优选` |
+
+后续同步流程：
+
+```bash
+# 1. 从 NAS 拉取到本项目目录（在 D:/02_Projects/code/cf优选 下执行）
+scp -r maple@192.168.1.200:/vol1/1000/docker/cf-ip-collector/. .
+
+# 2. 提交并推送到 GitHub
+git add -A
+git commit -m 'Sync from NAS'
+git push origin main
+```
+
+> `.gitignore` 已排除 `config.json`、`logs/`、`__pycache__/`、`ip/`、`best_ips.txt`，同步时不会把真实密钥和运行产物推到 GitHub。
+
 ## 为什么需要「官方网段随机采样」
 
 实测数据（642 个候选，同一时刻）：
